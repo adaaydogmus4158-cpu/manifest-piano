@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#21143d">
+<title>MANIFEST PIANO</title>
+<style>
+:root{--pink:#ff78c8;--purple:#a88aff;--ink:#21143d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,#563879 0,#21143d 48%,#100d22 100%);color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:16px}
+.app{width:min(100%,440px);min-height:min(850px,95vh);border:1px solid #ffffff30;border-radius:30px;background:linear-gradient(160deg,#ffffff12,#ffffff05);box-shadow:0 20px 70px #0008;padding:22px 18px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+h1{font-size:clamp(28px,8vw,42px);line-height:1.05;letter-spacing:2px;margin:12px 0 5px;text-align:center;text-shadow:0 0 22px #ff78c8}
+.sub{color:#e8dafa;font-size:13px;letter-spacing:3px;margin-bottom:22px}
+.pill{border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;padding:8px 14px;font-size:13px;color:#f6eaff}
+.panel{width:100%;border:1px solid #ffffff25;background:#170f2d99;border-radius:22px;padding:18px;margin:10px 0;text-align:center}
+button{border:0;border-radius:16px;padding:14px 20px;font-weight:800;font-size:16px;color:#251339;background:linear-gradient(100deg,#ff9bd7,#bba3ff);box-shadow:0 7px 20px #0004;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.98)}
+button.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff35;box-shadow:none}
+button:disabled{opacity:.45}
+.menu{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:8px}
+.menu button{width:100%}
+.stats{display:flex;justify-content:space-between;width:100%;gap:8px;margin:8px 0 12px}
+.stat{flex:1;background:#ffffff12;border:1px solid #ffffff25;border-radius:14px;padding:8px;text-align:center}
+.stat small{display:block;color:#d7c6ed;font-size:11px;letter-spacing:1px}
+.stat strong{font-size:21px}
+#game{width:100%;display:none;flex-direction:column;align-items:center}
+#board{width:100%;height:min(53vh,460px);min-height:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#100b20;border:2px solid #ffffff40;border-radius:18px;padding:7px;position:relative;overflow:hidden;touch-action:manipulation}
+.lane{position:relative;background:linear-gradient(#30214b,#1a1230);border-radius:10px;overflow:hidden;border:1px solid #ffffff16}
+.tile{position:absolute;left:5%;width:90%;height:54px;border-radius:10px;background:linear-gradient(135deg,#ff8bcf,#a98bff);box-shadow:0 0 18px #ff78c888;border:1px solid #ffffffa0}
+.hitline{position:absolute;bottom:62px;left:0;right:0;border-top:2px solid #fff9;pointer-events:none}
+.key{position:absolute;bottom:7px;left:5%;width:90%;height:48px;border-radius:9px;background:linear-gradient(#fff,#d9cce9);color:#302044;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+#message{min-height:25px;color:#ffe0f3;text-align:center;font-size:14px;margin:8px}
+.controls{display:flex;gap:10px;width:100%;margin-top:10px}
+.controls button{flex:1}
+.hidden{display:none!important}
+#result{display:none;width:100%;text-align:center}
+.note{font-size:12px;color:#d9cce9;line-height:1.5;margin-top:15px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="pill">✦ FAN-MADE RHYTHM GAME ✦</div>
+  <h1>MANIFEST<br>PIANO</h1>
+  <div class="sub">TAP THE TILES • FEEL THE BEAT</div>
+
+  <section id="home" class="panel">
+    <div style="font-size:44px;margin:5px">🎹</div>
+    <h2 style="margin:5px 0 8px">Sahne senin!</h2>
+    <p style="color:#e4d8f2;font-size:14px;line-height:1.5">Pembe taşlara doğru zamanda dokun, puanını yükselt ve combo yap.</p>
+    <div class="menu">
+      <button id="start">OYUNA BAŞLA</button>
+      <button class="secondary" id="how">NASIL OYNANIR?</button>
+    </div>
+    <p id="howtext" class="note hidden">Yukarıdan gelen taşlar alt çizgiye ulaşınca doğru sütuna dokun. Her doğru dokunuş 10 puan kazandırır. Demo melodi özgün bir denemedir.</p>
+  </section>
+
+  <section id="game">
+    <div class="stats">
+      <div class="stat"><small>PUAN</small><strong id="score">0</strong></div>
+      <div class="stat"><small>COMBO</small><strong id="combo">0</strong></div>
+      <div class="stat"><small>REKOR</small><strong id="best">0</strong></div>
+    </div>
+    <div id="board">
+      <div class="lane" data-lane="0"><div class="key">1</div></div>
+      <div class="lane" data-lane="1"><div class="key">2</div></div>
+      <div class="lane" data-lane="2"><div class="key">3</div></div>
+      <div class="lane" data-lane="3"><div class="key">4</div></div>
+      <div class="hitline"></div>
+    </div>
+    <div id="message">Taşları kaçırma!</div>
+    <div class="controls"><button class="secondary" id="back">MENÜ</button><button id="restart">YENİDEN</button></div>
+  </section>
+
+  <section id="result">
+    <div class="panel">
+      <div style="font-size:46px">✨</div><h2>ŞARKI BİTTİ!</h2>
+      <p style="color:#e4d8f2">Toplam puanın</p><div id="finalscore" style="font-size:48px;font-weight:900;color:#ff9bd7">0</div>
+      <button id="again">TEKRAR OYNA</button>
+      <button class="secondary" id="resultmenu" style="margin-top:10px">ANA MENÜ</button>
+    </div>
+  </section>
+  <p class="note">İlk sürüm • Deneme melodisi • İnternet gerekmeden oynanır</p>
+</main>
+<script>
+const home=document.querySelector('#home'), game=document.querySelector('#game'), result=document.querySelector('#result');
+const board=document.querySelector('#board'), lanes=[...document.querySelectorAll('.lane')];
+let score=0,combo=0,best=Number(localStorage.getItem('mpBest')||0),tiles=[],timer=null,spawnTimer=null,playing=false,ended=false;
+document.querySelector('#best').textContent=best;
+const pattern=[1,0,2,1,3,2,0,1,2,3,1,0,2,1,3,2,1,0,3,2];
+let index=0, audioCtx=null;
+function show(which){home.style.display=which==='home'?'block':'none';game.style.display=which==='game'?'flex':'none';result.style.display=which==='result'?'block':'none'}
+function update(){document.querySelector('#score').textContent=score;document.querySelector('#combo').textContent=combo;document.querySelector('#best').textContent=best}
+function tone(lane){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=[261.63,293.66,329.63,392][lane];gain.gain.setValueAtTime(.12,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.19)}catch(e){}}
+function clearGame(){clearInterval(timer);clearInterval(spawnTimer);tiles.forEach(t=>t.el.remove());tiles=[];playing=false;ended=false;index=0;score=0;combo=0;update();document.querySelector('#message').textContent='Taşları kaçırma!'}
+function spawn(){if(!playing)return;if(index>=pattern.length){if(tiles.length===0)finish();return}let lane=pattern[index++],el=document.createElement('div');el.className='tile';el.style.top='-60px';lanes[lane].appendChild(el);tiles.push({lane,el,y:-60,hit:false})}
+function tick(){if(!playing)return;let h=board.clientHeight;tiles.forEach(t=>{t.y+=4.2;t.el.style.top=t.y+'px';if(t.y>h-112&&!t.hit){t.hit=true;combo=0;document.querySelector('#message').textContent='Kaçtı! Combo sıfırlandı.';t.el.remove();t.remove=true}});tiles=tiles.filter(t=>!t.remove);update();if(index>=pattern.length&&tiles.length===0)finish()}
+function hit(lane){if(!playing)return;let candidates=tiles.filter(t=>t.lane===lane&&!t.hit);if(!candidates.length){combo=0;document.querySelector('#message').textContent='Tekrar ritmi yakala!';update();return}let t=candidates.sort((a,b)=>b.y-a.y)[0];if(t.y<board.clientHeight-210)return;t.hit=true;t.el.remove();t.remove=true;score+=10;combo++;tone(lane);document.querySelector('#message').textContent=combo%5===0?'Harika! '+combo+' COMBO!':'Güzel!';tiles=tiles.filter(x=>!x.remove);if(score>best){best=score;localStorage.setItem('mpBest',best)}update();if(index>=pattern.length&&tiles.length===0)finish()}
+function finish(){if(ended)return;ended=true;playing=false;clearInterval(timer);clearInterval(spawnTimer);document.querySelector('#finalscore').textContent=score;show('result')}
+function start(){clearGame();show('game');playing=true;spawn();spawnTimer=setInterval(spawn,720);timer=setInterval(tick,30)}
+lanes.forEach((el,i)=>el.addEventListener('pointerdown',e=>{e.preventDefault();hit(i)}));
+document.querySelector('#start').onclick=start;document.querySelector('#restart').onclick=start;document.querySelector('#again').onclick=start;
+document.querySelector('#back').onclick=()=>{clearGame();show('home')};document.querySelector('#resultmenu').onclick=()=>{clearGame();show('home')};
+document.querySelector('#how').onclick=()=>document.querySelector('#howtext').classList.toggle('hidden');
+show('home');
+</script>
+</body></html>
